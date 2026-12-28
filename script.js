@@ -266,7 +266,7 @@ async function loadParkirDariSupabase() {
   if (!sb) return;
   const { data, error } = await sb.from('parking_zones').select('id, name, capacity, occupied').order('id');
   if (error) {
-    console.error('Gagal memuat parking_zones:', error.message);
+    console.error('Gagal memuat parking_zones:', error);
     return;
   }
   if (!data || data.length === 0) return;
@@ -294,7 +294,7 @@ async function simpanParkirKeSupabase() {
   });
   const results = await Promise.all(updates);
   const err = results.find(r => r.error);
-  if (err) console.error('Gagal update parking_zones:', err.error.message);
+  if (err) console.error('Gagal update parking_zones:', err.error);
 }
 
 // =========================================
@@ -325,7 +325,7 @@ async function loadLaporanDariSupabase() {
   if (!sb) return;
   const { data, error } = await sb.from('lost_reports').select('*').order('created_at', { ascending: false });
   if (error) {
-    console.error('Gagal memuat lost_reports:', error.message);
+    console.error('Gagal memuat lost_reports:', error);
     return;
   }
   daftarLaporan = (data || []).map(mapLostReportRow);
@@ -337,7 +337,10 @@ async function loadLaporanDariSupabase() {
 
 async function insertLaporanKeSupabase(lap) {
   const sb = ensureSupabase();
-  if (!sb) return null;
+  if (!sb) {
+    console.error('Supabase client belum siap (insert laporan).');
+    return null;
+  }
   const payload = {
     code: lap.token,
     reporter_name: lap.nama,
@@ -352,26 +355,27 @@ async function insertLaporanKeSupabase(lap) {
     diarsipkan: lap.diarsipkan,
     reply: lap.balasan
   };
-  const { data, error } = await sb.from('lost_reports').insert([payload]).select();
+  // PENTING: tanpa .select() supaya tidak butuh SELECT policy saat insert
+  const { error } = await sb.from('lost_reports').insert([payload]);
   if (error) {
-    console.error('Gagal insert lost_reports:', error.message);
+    console.error('DETAIL ERROR insert lost_reports:', error);
     return null;
   }
-  return data && data[0];
+  return { ...payload, id: payload.code };
 }
 
 async function updateLaporanKeSupabase(id, changes) {
   const sb = ensureSupabase();
   if (!sb) return;
   const { error } = await sb.from('lost_reports').update(changes).eq('id', id);
-  if (error) console.error('Gagal update lost_reports:', error.message);
+  if (error) console.error('DETAIL ERROR update lost_reports:', error);
 }
 
 async function deleteLaporanDariSupabase(id) {
   const sb = ensureSupabase();
   if (!sb) return;
   const { error } = await sb.from('lost_reports').delete().eq('id', id);
-  if (error) console.error('Gagal delete lost_reports:', error.message);
+  if (error) console.error('DETAIL ERROR delete lost_reports:', error);
 }
 
 // =========================================
@@ -395,7 +399,7 @@ async function loadPesanDariSupabase() {
   if (!sb) return;
   const { data, error } = await sb.from('messages').select('*').order('created_at', { ascending: false });
   if (error) {
-    console.error('Gagal memuat messages:', error.message);
+    console.error('Gagal memuat messages:', error);
     return;
   }
   daftarPesan = (data || []).map(mapMessageRow);
@@ -407,7 +411,10 @@ async function loadPesanDariSupabase() {
 
 async function insertPesanKeSupabase(p) {
   const sb = ensureSupabase();
-  if (!sb) return null;
+  if (!sb) {
+    console.error('Supabase client belum siap (insert pesan).');
+    return null;
+  }
   const payload = {
     sender_name: p.nama,
     contact: p.kontak,
@@ -416,26 +423,27 @@ async function insertPesanKeSupabase(p) {
     status: p.status,
     reply: p.balasan || ''
   };
-  const { data, error } = await sb.from('messages').insert([payload]).select();
+  // PENTING: tanpa .select() supaya tidak butuh SELECT policy saat insert
+  const { error } = await sb.from('messages').insert([payload]);
   if (error) {
-    console.error('Gagal insert messages:', error.message);
+    console.error('DETAIL ERROR insert messages:', error);
     return null;
   }
-  return data && data[0];
+  return { ...payload };
 }
 
 async function updatePesanKeSupabase(id, changes) {
   const sb = ensureSupabase();
   if (!sb) return;
   const { error } = await sb.from('messages').update(changes).eq('id', id);
-  if (error) console.error('Gagal update messages:', error.message);
+  if (error) console.error('DETAIL ERROR update messages:', error);
 }
 
 async function deletePesanDariSupabase(id) {
   const sb = ensureSupabase();
   if (!sb) return;
   const { error } = await sb.from('messages').delete().eq('id', id);
-  if (error) console.error('Gagal delete messages:', error.message);
+  if (error) console.error('DETAIL ERROR delete messages:', error);
 }
 
 // =========================================
@@ -445,7 +453,7 @@ async function loadLogDariSupabase() {
   const sb = ensureSupabase();
   if (!sb) return;
   const { data, error } = await sb.from('activity_logs').select('*').order('created_at', { ascending: false }).limit(20);
-  if (error) { console.error('Gagal memuat activity_logs:', error.message); return; }
+  if (error) { console.error('Gagal memuat activity_logs:', error); return; }
   const list = document.getElementById('log-aktivitas');
   if (!list) return;
   list.innerHTML = '';
@@ -462,11 +470,10 @@ async function catatLogKeSupabase(deskripsi) {
   const sb = ensureSupabase();
   if (!sb) return;
   const { error } = await sb.from('activity_logs').insert([{ description: deskripsi }]);
-  if (error) console.error('Gagal insert activity_logs:', error.message);
+  if (error) console.error('DETAIL ERROR insert activity_logs:', error);
 }
 
 function tambahLogAktivitas(teks) {
-  // Tulis ke Supabase (Realtime akan memicu loadLogDariSupabase)
   catatLogKeSupabase(teks);
 }
 
@@ -854,7 +861,7 @@ async function hapusSemuaPesan() {
   const sb = ensureSupabase();
   if (!sb) return;
   const { error } = await sb.from('messages').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-  if (error) { showError(error.message); return; }
+  if (error) { console.error('DETAIL ERROR delete all messages:', error); showError(error.message); return; }
   showSuccess('Semua pesan berhasil dihapus!', 'Terhapus');
 }
 
@@ -1042,7 +1049,7 @@ async function hapusSemuaLaporan() {
   const sb = ensureSupabase();
   if (!sb) return;
   const { error } = await sb.from('lost_reports').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-  if (error) { showError(error.message); return; }
+  if (error) { console.error('DETAIL ERROR delete all lost_reports:', error); showError(error.message); return; }
   showSuccess('Semua laporan kehilangan berhasil dihapus!', 'Terhapus');
 }
 
@@ -1136,7 +1143,7 @@ async function submitLaporan(e) {
   };
   const inserted = await insertLaporanKeSupabase(baru);
   if (!inserted) {
-    await showError('Gagal mengirim laporan ke server. Coba lagi.');
+    await showError('Gagal mengirim laporan ke server. Coba lagi. (Detail error ada di Console browser)');
     return;
   }
   showSuccess('Laporan Kehilangan Berhasil Dikirim!\n\nKode Anda: ' + token + '\n\nSimpan kode ini untuk mengecek status laporan.', 'Laporan Terkirim');
@@ -1202,7 +1209,7 @@ async function cekToken() {
   if (!sb) return;
   const { data, error } = await sb.from('lost_reports').select('*').eq('code', token.toUpperCase()).maybeSingle();
   result.classList.remove('hidden');
-  if (error) { result.innerHTML = 'Gagal memeriksa kode: ' + error.message; result.style.color = '#dc2626'; return; }
+  if (error) { console.error('DETAIL ERROR cek token:', error); result.innerHTML = 'Gagal memeriksa kode: ' + error.message; result.style.color = '#dc2626'; return; }
   if (!data) { result.innerHTML = 'Kode tidak ditemukan.'; result.style.color = '#dc2626'; return; }
   const found = mapLostReportRow(data);
   if (found.diarsipkan) {
@@ -1241,7 +1248,7 @@ async function submitPesan(e) {
   const isi = document.getElementById('isiPesan').value.trim();
   const baru = { nama, kontak, subjek, pesan: isi, status: 'Belum Dibalas', balasan: '' };
   const inserted = await insertPesanKeSupabase(baru);
-  if (!inserted) { await showError('Gagal mengirim pesan ke server. Coba lagi.'); return; }
+  if (!inserted) { await showError('Gagal mengirim pesan ke server. Coba lagi. (Detail error ada di Console browser)'); return; }
   showSuccess('Pesan berhasil dikirim ke Admin!', 'Pesan Terkirim');
   document.getElementById('formPesan').reset();
   switchHubungiTab('riwayat');
