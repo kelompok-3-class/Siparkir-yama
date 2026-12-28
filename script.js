@@ -208,16 +208,70 @@ function getStatusKapasitas(current, max) {
   };
 }
 
-// Admin authentication is intentionally disabled until Supabase Auth is connected.
-const authSupabaseReady = false;
+let adminSupabase = null;
 
 function setAdminAuthSession(session) {
   const authPlaceholder = document.getElementById('auth-placeholder');
   const adminApp = document.getElementById('admin-app');
-  const isAuthenticated = authSupabaseReady && Boolean(session);
+  const isAuthenticated = Boolean(session);
 
   if (authPlaceholder) authPlaceholder.classList.toggle('hidden', isAuthenticated);
   if (adminApp) adminApp.classList.toggle('hidden', !isAuthenticated);
+}
+
+function showAdminAuthMessage(message) {
+  const messageEl = document.getElementById('admin-auth-message');
+  if (messageEl) messageEl.textContent = message;
+}
+
+async function handleAdminLogin(e) {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const submitButton = document.getElementById('admin-login-submit');
+  const formData = new FormData(form);
+  const email = formData.get('email');
+  const password = formData.get('password');
+
+  showAdminAuthMessage('');
+  if (submitButton) submitButton.disabled = true;
+
+  try {
+    const { error } = await adminSupabase.auth.signInWithPassword({ email, password });
+    if (error) showAdminAuthMessage(error.message);
+  } catch (error) {
+    showAdminAuthMessage(error.message || 'Login gagal. Silakan coba lagi.');
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+  }
+}
+
+function initAdminAuth() {
+  const loginForm = document.getElementById('admin-login-form');
+  if (!loginForm) return;
+
+  if (!window.supabase?.createClient) {
+    showAdminAuthMessage('Layanan autentikasi tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi.');
+    return;
+  }
+
+  adminSupabase = window.supabase.createClient(
+    'https://gmihkwimuihqzigcanni.supabase.co',
+    'sb_publishable_OX0t6SKViHqDlHv9dGyOsg_b7L9Vj8N'
+  );
+  loginForm.addEventListener('submit', handleAdminLogin);
+
+  adminSupabase.auth.onAuthStateChange((_event, session) => {
+    setAdminAuthSession(session);
+  });
+  adminSupabase.auth.getSession()
+    .then(({ data, error }) => {
+      if (error) {
+        showAdminAuthMessage(error.message);
+        return;
+      }
+      setAdminAuthSession(data.session);
+    })
+    .catch(error => showAdminAuthMessage(error.message || 'Sesi admin tidak dapat dimuat.'));
 }
 
 // =========================================
@@ -1394,7 +1448,7 @@ function initDragDropFoto() {
 document.addEventListener('DOMContentLoaded', () => {
   ensureModalElement();
   initDragDropFoto();
-  setAdminAuthSession(null);
+  initAdminAuth();
   syncParkirUI();
   updateDashboardTotal();
   updateVisitorUI();

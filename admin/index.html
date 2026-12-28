@@ -11,8 +11,16 @@
 <div id="auth-placeholder" class="auth-placeholder">
   <div class="auth-placeholder-card">
     <img src="../logo.png" alt="Logo Universitas Yatsi Madani">
-    <h1>Panel Admin Belum Tersedia</h1>
-    <p>Panel admin dikunci sampai autentikasi Supabase Auth diaktifkan.</p>
+    <h1>Login Admin</h1>
+    <p>Masuk menggunakan akun admin Anda.</p>
+    <form id="admin-login-form">
+      <label for="admin-email" style="display:block;text-align:left;margin-top:14px;font-size:12px;color:#334155">Email</label>
+      <input id="admin-email" name="email" type="email" class="input-field" autocomplete="username" required>
+      <label for="admin-password" style="display:block;text-align:left;margin-top:10px;font-size:12px;color:#334155">Kata sandi</label>
+      <input id="admin-password" name="password" type="password" class="input-field" autocomplete="current-password" required>
+      <p id="admin-auth-message" role="alert" aria-live="polite"></p>
+      <button id="admin-login-submit" type="submit" class="btn-primary" style="width:100%;margin-top:14px">Masuk</button>
+    </form>
   </div>
 </div>
 
@@ -317,6 +325,7 @@
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../script.js"></script>
 </body>
 </html>
