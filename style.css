@@ -9,12 +9,32 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+html {
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
 body {
   background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #60a5fa 100%);
   background-attachment: fixed;
   min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-x: clip;
   color: #0f172a;
   line-height: 1.5;
+}
+
+#admin-app,
+.v-section,
+.admin-layout,
+.admin-main {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .hidden { display: none !important; }
@@ -338,6 +358,37 @@ button:focus-visible,
   padding: 16px;
   background: #ffffff;
 }
+
+.parking-zone-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 180px) minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.parking-zone-label,
+.parking-zone-control {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.parking-zone-label { gap: 12px; }
+.parking-zone-control { gap: 8px; max-width: 400px; width: 100%; }
+.parking-zone-control input[type="range"] { flex: 1; min-width: 0; }
+.parking-zone-control > span { flex: 0 0 36px; text-align: right; }
+
+.capacity-actions,
+.parking-actions,
+.parking-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.capacity-actions { justify-content: flex-end; flex-wrap: wrap; }
+.parking-actions { justify-content: space-between; }
+.parking-action-buttons { flex-wrap: wrap; }
 
 .zone-code {
   background: #0f2a5f;
@@ -674,6 +725,16 @@ button:focus-visible,
   color: #0f2a5f;
 }
 
+.hero-copy { flex: 1; min-width: 0; width: 100%; }
+.hero-illustration {
+  width: 290px;
+  flex: 0 0 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-illustration img { width: 100%; height: auto; max-height: 230px; object-fit: contain; display: block; }
+
 .hero-actions { display: flex; gap: 8px; margin: 16px 0; }
 
 .input-field {
@@ -744,6 +805,9 @@ button:focus-visible,
 }
 
 .zone-card-visitor {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   background: #ffffff;
   border: 1px solid #dbeafe;
   border-radius: 12px;
@@ -751,6 +815,20 @@ button:focus-visible,
   margin-bottom: 12px;
   box-shadow: 0 4px 14px rgba(15, 42, 95, 0.08);
 }
+
+.zone-details { flex: 1; min-width: 0; }
+.zone-status-image {
+  width: 130px;
+  height: 88px;
+  flex: 0 0 130px;
+  border-radius: 12px;
+  background: #f0f7ff;
+  border: 1px solid #dbeafe;
+  overflow: hidden;
+}
+.zone-status-image img { width: 100%; height: 100%; object-fit: contain; }
+.visitor-percent { flex: 0 0 80px; }
+.visitor-progress { flex: 1; margin: 0 12px; }
 
 .badge-available {
   background: #d1fae5;
@@ -1087,8 +1165,101 @@ button:focus-visible,
   .stats-visitor,
   .form-lapor-grid { grid-template-columns: 1fr; }
   .form-group.full { grid-column: span 1; }
-  .sidebar, .visitor-nav { display: none; }
   .quick-menu { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  body { background-attachment: scroll; }
+
+  .v-section {
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .visitor-topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .visitor-nav {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px 16px;
+  }
+
+  .visitor-nav a { display: inline-flex; align-items: center; min-height: 40px; }
+  .visitor-content { padding: 16px; }
+  .hero-visitor { padding: 16px; gap: 16px; }
+  .hero-illustration { width: 100%; max-width: 290px; flex: none; }
+  .visitor-cta-box,
+  .cta-box { flex-wrap: wrap; gap: 12px; }
+  .visitor-cta-box > button,
+  .cta-box > button { min-height: 44px; }
+  .zone-card-visitor { gap: 12px; padding: 14px; }
+  .progress-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .visitor-progress { grid-column: 1 / -1; width: 100%; margin: 0; }
+  .zone-status-image { width: 76px; height: 76px; flex-basis: 76px; }
+  .visitor-percent { flex-basis: auto; }
+  .cta-grid { gap: 12px; }
+  .panel-card { padding: 16px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea,
+  .input-field { max-width: 100%; min-width: 0; }
+  .token-row { flex-wrap: wrap; }
+  .token-row > * { min-width: 0; }
+
+  .topbar-admin { flex-wrap: wrap; gap: 12px; padding: 12px 16px; }
+  .topbar-admin > .flex { width: 100%; }
+  .search-wrapper,
+  .search-wrapper .admin-search { width: 100%; min-width: 0; }
+  .admin-layout { flex-direction: column; }
+  .admin-layout > .sidebar {
+    width: 100%;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid #dbeafe;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .admin-layout > .sidebar .sidebar-toggle { display: none; }
+  .admin-layout > .sidebar .sidebar-link { min-width: 0; min-height: 44px; white-space: normal; }
+  .admin-layout > .sidebar .nav-label { overflow-wrap: anywhere; }
+  .admin-layout > .sidebar.collapsed { width: 100%; padding: 8px 12px; }
+  .admin-layout > .sidebar.collapsed .nav-label { opacity: 1; width: auto; }
+  .admin-main { padding: 16px; overflow-y: visible; }
+  .stats-grid-admin { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .stats-visitor { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .stat-visitor-card:last-child { grid-column: 1 / -1; }
+  .dashboard-grid,
+  .lapor-grid,
+  .zone-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .panel-card,
+  .stat-card-admin,
+  .zone-item,
+  .stat-visitor-card,
+  .zone-card-visitor,
+  .cta-box { min-width: 0; }
+  .parking-zone-row { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+  .parking-zone-label { grid-column: 1; }
+  .parking-zone-control { grid-column: 1 / -1; grid-row: 2; max-width: none; }
+  .parking-zone-row > .badge-status { grid-column: 2; grid-row: 1; }
+  .parking-actions { align-items: stretch; flex-direction: column; }
+  .parking-action-buttons { flex-direction: column; align-items: stretch; }
+  .capacity-actions { justify-content: stretch; }
+  .capacity-actions > button,
+  .parking-action-buttons > button,
+  .parking-actions > .btn-quick-edit { width: 100%; min-height: 44px; }
+  .zone-actions { gap: 12px; }
+  .zone-actions .btn-small { width: 44px; height: 44px; flex: 0 0 44px; }
+  .zone-actions .btn-quick-edit { min-height: 44px; padding: 8px 12px; }
 }
 
 /* =========================================

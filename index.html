@@ -30,7 +30,7 @@
 
   <div class="visitor-content">
     <div class="hero-visitor" style="align-items:center;">
-      <div style="flex:1; min-width:0;">
+      <div class="hero-copy">
         <h1>Selamat Datang di<br>Siparkir-YAMA</h1>
 
         <div class="marquee-box">
@@ -49,9 +49,8 @@
         </div>
       </div>
 
-      <div style="width: 290px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
-        <img src="ilustrasi-parkir.jpg" alt="Ilustrasi Parkir Kampus"
-             style="width: 100%; height: auto; max-height: 230px; object-fit: contain; display: block;">
+      <div class="hero-illustration">
+        <img src="ilustrasi-parkir.jpg" alt="Ilustrasi Parkir Kampus">
       </div>
     </div>
 
@@ -109,85 +108,85 @@
     <div class="zone-list">
 
       <!-- ============ P1: Basement (Motor) ============ -->
-      <div class="zone-card-visitor" style="display:flex; align-items:center; gap:16px;">
-        <div style="flex:1; min-width:0;">
+      <div class="zone-card-visitor">
+        <div class="zone-details">
           <div class="flex justify-between items-center" style="margin-bottom:6px;">
             <span class="font-bold text-xs">P1 - Basement (Motor)</span>
             <span id="visitor-badge-p1" class="badge-available">🟢 Tersedia</span>
           </div>
           <div class="progress-row">
-            <span id="visitor-text-p1" class="text-green bold" style="width:80px;">0% Terisi</span>
-            <div class="progress-bar-bg" style="flex:1; margin:0 12px;">
+            <span id="visitor-text-p1" class="text-green bold visitor-percent">0% Terisi</span>
+            <div class="progress-bar-bg visitor-progress">
               <div id="visitor-bar-p1" class="progress-bar-fill" style="width:0%; background:#10b981;"></div>
             </div>
             <span id="visitor-avail-p1" class="bold">0 Slot Tersedia</span>
           </div>
         </div>
 
-        <div style="width:130px; height:88px; flex-shrink:0; border-radius:12px; background:#f0f7ff; border:1px solid #dbeafe; overflow:hidden;">
+        <div class="zone-status-image">
           <img src="ikon-p1-p2.jpg" alt="Ilustrasi Motor" style="width:100%; height:100%; object-fit:contain;">
         </div>
       </div>
 
       <!-- ============ P2: Area Luar (Motor) ============ -->
-      <div class="zone-card-visitor" style="display:flex; align-items:center; gap:16px;">
-        <div style="flex:1; min-width:0;">
+      <div class="zone-card-visitor">
+        <div class="zone-details">
           <div class="flex justify-between items-center" style="margin-bottom:6px;">
             <span class="font-bold text-xs">P2 - Area Luar (Motor)</span>
             <span id="visitor-badge-p2" class="badge-available">🟢 Tersedia</span>
           </div>
           <div class="progress-row">
-            <span id="visitor-text-p2" class="text-green bold" style="width:80px;">0% Terisi</span>
-            <div class="progress-bar-bg" style="flex:1; margin:0 12px;">
+            <span id="visitor-text-p2" class="text-green bold visitor-percent">0% Terisi</span>
+            <div class="progress-bar-bg visitor-progress">
               <div id="visitor-bar-p2" class="progress-bar-fill" style="width:0%; background:#10b981;"></div>
             </div>
             <span id="visitor-avail-p2" class="bold">0 Slot Tersedia</span>
           </div>
         </div>
 
-        <div style="width:130px; height:88px; flex-shrink:0; border-radius:12px; background:#f0f7ff; border:1px solid #dbeafe; overflow:hidden;">
+        <div class="zone-status-image">
           <img src="ikon-p1-p2.jpg" alt="Ilustrasi Motor" style="width:100%; height:100%; object-fit:contain;">
         </div>
       </div>
 
       <!-- ============ P3: Khusus Staff ============ -->
-      <div class="zone-card-visitor" style="display:flex; align-items:center; gap:16px;">
-        <div style="flex:1; min-width:0;">
+      <div class="zone-card-visitor">
+        <div class="zone-details">
           <div class="flex justify-between items-center" style="margin-bottom:6px;">
             <span class="font-bold text-xs">P3 - Khusus Staff (Dosen & Karyawan)</span>
             <span id="visitor-badge-p3" class="badge-available">🟢 Tersedia</span>
           </div>
           <div class="progress-row">
-            <span id="visitor-text-p3" class="text-green bold" style="width:80px;">0% Terisi</span>
-            <div class="progress-bar-bg" style="flex:1; margin:0 12px;">
+            <span id="visitor-text-p3" class="text-green bold visitor-percent">0% Terisi</span>
+            <div class="progress-bar-bg visitor-progress">
               <div id="visitor-bar-p3" class="progress-bar-fill" style="width:0%; background:#10b981;"></div>
             </div>
             <span id="visitor-avail-p3" class="bold">0 Slot Tersedia</span>
           </div>
         </div>
 
-        <div style="width:130px; height:88px; flex-shrink:0; border-radius:12px; background:#f0f7ff; border:1px solid #dbeafe; overflow:hidden;">
+        <div class="zone-status-image">
           <img src="ikon-p3.jpg" alt="Ilustrasi Staff" style="width:100%; height:100%; object-fit:contain;">
         </div>
       </div>
 
       <!-- ============ P4: Khusus Mobil ============ -->
-      <div class="zone-card-visitor" style="display:flex; align-items:center; gap:16px;">
-        <div style="flex:1; min-width:0;">
+      <div class="zone-card-visitor">
+        <div class="zone-details">
           <div class="flex justify-between items-center" style="margin-bottom:6px;">
             <span class="font-bold text-xs">P4 - Khusus Mobil</span>
             <span id="visitor-badge-p4" class="badge-available">🟢 Tersedia</span>
           </div>
           <div class="progress-row">
-            <span id="visitor-text-p4" class="text-green bold" style="width:80px;">0% Terisi</span>
-            <div class="progress-bar-bg" style="flex:1; margin:0 12px;">
+            <span id="visitor-text-p4" class="text-green bold visitor-percent">0% Terisi</span>
+            <div class="progress-bar-bg visitor-progress">
               <div id="visitor-bar-p4" class="progress-bar-fill" style="width:0%; background:#10b981;"></div>
             </div>
             <span id="visitor-avail-p4" class="bold">0 Slot Tersedia</span>
           </div>
         </div>
 
-        <div style="width:130px; height:88px; flex-shrink:0; border-radius:12px; background:#f0f7ff; border:1px solid #dbeafe; overflow:hidden;">
+        <div class="zone-status-image">
           <img src="ikon-p4.jpg" alt="Ilustrasi Mobil" style="width:100%; height:100%; object-fit:contain;">
         </div>
       </div>

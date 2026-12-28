@@ -176,7 +176,7 @@
               </div>
             </div>
 
-            <div class="mt-4" style="display:flex; justify-content:flex-end; gap:8px;">
+            <div class="mt-4 capacity-actions">
               <button onclick="simpanKapasitas()" class="btn-primary">💾 Simpan Perubahan</button>
               <button onclick="resetSemuaKapasitas()" class="btn-danger">🔄 Reset Semua Kapasitas</button>
             </div>
@@ -206,12 +206,12 @@
         <div class="panel-card">
           <h2 class="page-title" style="margin-bottom:12px">Kelola Data Parkiran</h2>
           <div style="display:flex;flex-direction:column;gap:12px">
-            <div class="zone-item flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3" style="width:180px">
+            <div class="zone-item parking-zone-row">
+              <div class="parking-zone-label">
                 <span class="zone-code">P1</span>
                 <div><div class="zone-name">Basement</div><div class="zone-cap"><span id="p1-terisi-label">35</span> / 110 slot terisi</div></div>
               </div>
-              <div class="flex items-center gap-2" style="flex:1;max-width:400px">
+              <div class="parking-zone-control">
                 <button onclick="updateSlot('p1',-5)" class="btn-small">-</button>
                 <input type="range" id="range-p1" min="0" max="110" value="35" oninput="handleSlider('p1',this.value)" style="width:100%">
                 <span id="val-p1" class="font-bold" style="width:36px;text-align:right">35</span>
@@ -220,12 +220,12 @@
               <span id="status-p1" class="badge-status read">Tersedia</span>
             </div>
 
-            <div class="zone-item flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3" style="width:180px">
+            <div class="zone-item parking-zone-row">
+              <div class="parking-zone-label">
                 <span class="zone-code">P2</span>
                 <div><div class="zone-name">Area Luar</div><div class="zone-cap"><span id="p2-terisi-label">10</span> / 30 slot terisi</div></div>
               </div>
-              <div class="flex items-center gap-2" style="flex:1;max-width:400px">
+              <div class="parking-zone-control">
                 <button onclick="updateSlot('p2',-2)" class="btn-small">-</button>
                 <input type="range" id="range-p2" min="0" max="30" value="10" oninput="handleSlider('p2',this.value)" style="width:100%">
                 <span id="val-p2" class="font-bold" style="width:36px;text-align:right">10</span>
@@ -234,12 +234,12 @@
               <span id="status-p2" class="badge-status read">Tersedia</span>
             </div>
 
-            <div class="zone-item flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3" style="width:180px">
+            <div class="zone-item parking-zone-row">
+              <div class="parking-zone-label">
                 <span class="zone-code">P3</span>
                 <div><div class="zone-name">Khusus Staff</div><div class="zone-cap"><span id="p3-terisi-label">12</span> / 30 slot terisi</div></div>
               </div>
-              <div class="flex items-center gap-2" style="flex:1;max-width:400px">
+              <div class="parking-zone-control">
                 <button onclick="updateSlot('p3',-2)" class="btn-small">-</button>
                 <input type="range" id="range-p3" min="0" max="30" value="12" oninput="handleSlider('p3',this.value)" style="width:100%">
                 <span id="val-p3" class="font-bold" style="width:36px;text-align:right">12</span>
@@ -248,12 +248,12 @@
               <span id="status-p3" class="badge-status read">Tersedia</span>
             </div>
 
-            <div class="zone-item flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3" style="width:180px">
+            <div class="zone-item parking-zone-row">
+              <div class="parking-zone-label">
                 <span class="zone-code">P4</span>
                 <div><div class="zone-name">Khusus Mobil</div><div class="zone-cap"><span id="p4-terisi-label">5</span> / 15 slot terisi</div></div>
               </div>
-              <div class="flex items-center gap-2" style="flex:1;max-width:400px">
+              <div class="parking-zone-control">
                 <button onclick="updateSlot('p4',-1)" class="btn-small">-</button>
                 <input type="range" id="range-p4" min="0" max="15" value="5" oninput="handleSlider('p4',this.value)" style="width:100%">
                 <span id="val-p4" class="font-bold" style="width:36px;text-align:right">5</span>
@@ -263,8 +263,8 @@
             </div>
           </div>
 
-          <div class="mt-4 flex justify-between items-center">
-            <div class="flex gap-2">
+          <div class="mt-4 parking-actions">
+            <div class="parking-action-buttons">
               <button onclick="simpanKapasitas()" class="btn-primary">💾 Simpan & Update Real-Time</button>
               <button onclick="resetSemuaKapasitas()" class="btn-danger">🔄 Reset Semua Kapasitas</button>
             </div>
