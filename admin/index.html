@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | Siparkir-YAMA</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div id="auth-placeholder" class="auth-placeholder">
+  <div class="auth-placeholder-card">
+    <img src="../logo.png" alt="Logo Universitas Yatsi Madani">
+    <h1>Panel Admin Belum Tersedia</h1>
+    <p>Panel admin dikunci sampai autentikasi Supabase Auth diaktifkan.</p>
+  </div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="admin-app" class="hidden">
+
+  <header class="topbar-admin">
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="../logo.png" alt="Logo Universitas Yatsi Madani">
+      </div>
+      <div>
+        <div class="brand-title">Siparkir-YAMA <span class="badge-admin">ADMIN</span></div>
+        <div class="brand-sub">Universitas Yatsi Madani</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+
+      <!-- Search box dengan ID + tombol clear + wrapper -->
+      <div class="search-wrapper">
+        <input type="text"
+               id="adminSearch"
+               placeholder="Cari kode laporan / subjek pesan..."
+               class="admin-search"
+               autocomplete="off"
+               oninput="handleSearchInput(this.value)"
+               onkeydown="handleSearchKeydown(event)">
+        <button type="button" id="adminSearchClear" class="search-clear-btn hidden" onclick="clearAdminSearch()" title="Hapus pencarian">✕</button>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="admin-layout">
+
+    <!-- SIDEBAR DENGAN TOGGLE OPEN/CLOSE -->
+    <aside class="sidebar" id="adminSidebar">
+      <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="Buka / Tutup Menu">
+        ☰
+      </button>
+
+      <a href="javascript:void(0)" onclick="switchAdminView('dashboard')" id="nav-dashboard" class="sidebar-link active">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="javascript:void(0)" onclick="switchAdminView('parkir')" id="nav-parkir" class="sidebar-link">
+        <span class="nav-icon">🅿️</span>
+        <span class="nav-label">Kelola Data Parkir</span>
+      </a>
+      <a href="javascript:void(0)" onclick="switchAdminView('pesan')" id="nav-pesan" class="sidebar-link">
+        <span class="nav-icon">📩</span>
+        <span class="nav-label">Pesan Masuk (<span id="sidebar-pesan-count">0</span>)</span>
+      </a>
+      <a href="javascript:void(0)" onclick="switchAdminView('laporan')" id="nav-laporan" class="sidebar-link">
+        <span class="nav-icon">⚠️</span>
+        <span class="nav-label">Laporan Kehilangan (<span id="sidebar-laporan-count">0</span>)</span>
+      </a>
+    </aside>
+
+    <main class="admin-main">
+      <!-- DASHBOARD -->
+      <section id="admin-dashboard" class="admin-section">
+        <h2 class="page-title">Admin Stats Row</h2>
+        <div class="stats-grid-admin">
+          <div class="stat-card-admin">
+            <span class="stat-badge alert">Alert</span>
+            <div class="stat-label">Laporan Kehilangan Menunggu</div>
+            <div class="stat-value amber" id="stat-menunggu">0</div>
+          </div>
+          <div class="stat-card-admin">
+            <span class="stat-badge progress">Progres</span>
+            <div class="stat-label">Pesan Belum Dibalas</div>
+            <div class="stat-value blue" id="stat-pesan-belum">0</div>
+          </div>
+          <div class="stat-card-admin">
+            <span class="stat-badge clear">Clear</span>
+            <div class="stat-label">Selesai / Ditemukan</div>
+            <div class="stat-value green" id="stat-selesai">0</div>
+          </div>
+          <div class="stat-card-admin">
+            <div class="stat-label">Status Ketersediaan Parkir</div>
+            <div class="text-sm font-bold"><span id="total-terisi-stat">0</span> / <span id="total-max-stat">185</span> total slot</div>
+            <div class="progress-bar-bg" style="margin:8px 0">
+              <div id="total-persen-bar" class="progress-bar-fill" style="width:0%;background:#10b981"></div>
+            </div>
+            <div class="text-xs" style="color:#059669">Normal (<span id="total-persen-text">0</span>%)</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel-card">
+            <h3>Peta & Status Kapasitas Parkir (Real-time)</h3>
+            <div class="zone-grid">
+              <div class="zone-item">
+                <div class="flex items-center gap-2" style="margin-bottom:8px">
+                  <span class="zone-code">P1</span>
+                  <div><div class="zone-name">Basement</div><div class="zone-cap">Kapasitas 110</div></div>
+                </div>
+                <div class="zone-status-text p1-text">35 terisi <span>(32%)</span></div>
+                <div class="progress-bar-bg"><div class="p1-bar progress-bar-fill" style="width:32%"></div></div>
+                <div class="zone-actions">
+                  <div class="flex gap-2">
+                    <button onclick="updateSlot('p1',-5)" class="btn-small">-</button>
+                    <button onclick="updateSlot('p1',5)" class="btn-small">+</button>
+                  </div>
+                  <button onclick="switchAdminView('parkir')" class="btn-quick-edit">✏️ Quick Edit</button>
+                </div>
+              </div>
+              <div class="zone-item">
+                <div class="flex items-center gap-2" style="margin-bottom:8px">
+                  <span class="zone-code">P2</span>
+                  <div><div class="zone-name">Area Luar</div><div class="zone-cap">Kapasitas 30</div></div>
+                </div>
+                <div class="zone-status-text p2-text">10 terisi <span>(33%)</span></div>
+                <div class="progress-bar-bg"><div class="p2-bar progress-bar-fill" style="width:33%"></div></div>
+                <div class="zone-actions">
+                  <div class="flex gap-2">
+                    <button onclick="updateSlot('p2',-2)" class="btn-small">-</button>
+                    <button onclick="updateSlot('p2',2)" class="btn-small">+</button>
+                  </div>
+                  <button onclick="switchAdminView('parkir')" class="btn-quick-edit">✏️ Quick Edit</button>
+                </div>
+              </div>
+              <div class="zone-item">
+                <div class="flex items-center gap-2" style="margin-bottom:8px">
+                  <span class="zone-code">P3</span>
+                  <div><div class="zone-name">Khusus Staff</div><div class="zone-cap">Kapasitas 30</div></div>
+                </div>
+                <div class="zone-status-text p3-text">12 terisi <span>(40%)</span></div>
+                <div class="progress-bar-bg"><div class="p3-bar progress-bar-fill" style="width:40%"></div></div>
+                <div class="zone-actions">
+                  <div class="flex gap-2">
+                    <button onclick="updateSlot('p3',-2)" class="btn-small">-</button>
+                    <button onclick="updateSlot('p3',2)" class="btn-small">+</button>
+                  </div>
+                  <button onclick="switchAdminView('parkir')" class="btn-quick-edit">✏️ Quick Edit</button>
+                </div>
+              </div>
+              <div class="zone-item">
+                <div class="flex items-center gap-2" style="margin-bottom:8px">
+                  <span class="zone-code">P4</span>
+                  <div><div class="zone-name">Khusus Mobil</div><div class="zone-cap">Kapasitas 15</div></div>
+                </div>
+                <div class="zone-status-text p4-text">5 terisi <span>(33%)</span></div>
+                <div class="progress-bar-bg"><div class="p4-bar progress-bar-fill" style="width:33%"></div></div>
+                <div class="zone-actions">
+                  <div class="flex gap-2">
+                    <button onclick="updateSlot('p4',-1)" class="btn-small">-</button>
+                    <button onclick="updateSlot('p4',1)" class="btn-small">+</button>
+                  </div>
+                  <button onclick="switchAdminView('parkir')" class="btn-quick-edit">✏️ Quick Edit</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4" style="display:flex; justify-content:flex-end; gap:8px;">
+              <button onclick="simpanKapasitas()" class="btn-primary">💾 Simpan Perubahan</button>
+              <button onclick="resetSemuaKapasitas()" class="btn-danger">🔄 Reset Semua Kapasitas</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="panel-card">
+              <div class="flex justify-between items-center mb-4">
+                <h3 style="margin:0">Pesan Terbaru</h3>
+                <a href="javascript:void(0)" onclick="switchAdminView('pesan')" class="text-xs" style="color:#2563eb">Lihat Semua</a>
+              </div>
+              <div id="dashboard-pesan-terbaru" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+
+            <div class="panel-card" style="flex:1">
+              <h3>Aktivitas Terkini</h3>
+              <ul id="log-aktivitas" style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:12px">
+                <li><p class="font-medium">Updated parkiran tersedia di parkiran Parkir</p><span style="font-size:10px;color:#94a3b8">16 Desember 2025, 16:32</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KELOLA PARKIRAN -->
+      <section id="admin-parkir" class="admin-section hidden">
+        <div class="panel-card">
+          <h2 class="page-title" style="margin-bottom:12px">Kelola Data Parkiran</h2>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="zone-item flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3" style="width:180px">
+                <span class="zone-code">P1</span>
+                <div><div class="zone-name">Basement</div><div class="zone-cap"><span id="p1-terisi-label">35</span> / 110 slot terisi</div></div>
+              </div>
+              <div class="flex items-center gap-2" style="flex:1;max-width:400px">
+                <button onclick="updateSlot('p1',-5)" class="btn-small">-</button>
+                <input type="range" id="range-p1" min="0" max="110" value="35" oninput="handleSlider('p1',this.value)" style="width:100%">
+                <span id="val-p1" class="font-bold" style="width:36px;text-align:right">35</span>
+                <button onclick="updateSlot('p1',5)" class="btn-small">+</button>
+              </div>
+              <span id="status-p1" class="badge-status read">Tersedia</span>
+            </div>
+
+            <div class="zone-item flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3" style="width:180px">
+                <span class="zone-code">P2</span>
+                <div><div class="zone-name">Area Luar</div><div class="zone-cap"><span id="p2-terisi-label">10</span> / 30 slot terisi</div></div>
+              </div>
+              <div class="flex items-center gap-2" style="flex:1;max-width:400px">
+                <button onclick="updateSlot('p2',-2)" class="btn-small">-</button>
+                <input type="range" id="range-p2" min="0" max="30" value="10" oninput="handleSlider('p2',this.value)" style="width:100%">
+                <span id="val-p2" class="font-bold" style="width:36px;text-align:right">10</span>
+                <button onclick="updateSlot('p2',2)" class="btn-small">+</button>
+              </div>
+              <span id="status-p2" class="badge-status read">Tersedia</span>
+            </div>
+
+            <div class="zone-item flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3" style="width:180px">
+                <span class="zone-code">P3</span>
+                <div><div class="zone-name">Khusus Staff</div><div class="zone-cap"><span id="p3-terisi-label">12</span> / 30 slot terisi</div></div>
+              </div>
+              <div class="flex items-center gap-2" style="flex:1;max-width:400px">
+                <button onclick="updateSlot('p3',-2)" class="btn-small">-</button>
+                <input type="range" id="range-p3" min="0" max="30" value="12" oninput="handleSlider('p3',this.value)" style="width:100%">
+                <span id="val-p3" class="font-bold" style="width:36px;text-align:right">12</span>
+                <button onclick="updateSlot('p3',2)" class="btn-small">+</button>
+              </div>
+              <span id="status-p3" class="badge-status read">Tersedia</span>
+            </div>
+
+            <div class="zone-item flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3" style="width:180px">
+                <span class="zone-code">P4</span>
+                <div><div class="zone-name">Khusus Mobil</div><div class="zone-cap"><span id="p4-terisi-label">5</span> / 15 slot terisi</div></div>
+              </div>
+              <div class="flex items-center gap-2" style="flex:1;max-width:400px">
+                <button onclick="updateSlot('p4',-1)" class="btn-small">-</button>
+                <input type="range" id="range-p4" min="0" max="15" value="5" oninput="handleSlider('p4',this.value)" style="width:100%">
+                <span id="val-p4" class="font-bold" style="width:36px;text-align:right">5</span>
+                <button onclick="updateSlot('p4',1)" class="btn-small">+</button>
+              </div>
+              <span id="status-p4" class="badge-status read">Tersedia</span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex justify-between items-center">
+            <div class="flex gap-2">
+              <button onclick="simpanKapasitas()" class="btn-primary">💾 Simpan & Update Real-Time</button>
+              <button onclick="resetSemuaKapasitas()" class="btn-danger">🔄 Reset Semua Kapasitas</button>
+            </div>
+            <button onclick="switchAdminView('dashboard')" class="btn-quick-edit">← Kembali ke Dashboard</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESAN MASUK -->
+      <section id="admin-pesan" class="admin-section hidden">
+        <div class="panel-card">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="page-title" style="margin:0">Pesan Masuk (Hubungi Admin)</h2>
+            <button onclick="hapusSemuaPesan()" class="btn-danger-outline">🗑️ Hapus Semua Pesan</button>
+          </div>
+
+          <div class="flex gap-3 mb-4 text-xs">
+            <span class="stat-badge progress">Semua (<span id="total-pesan">0</span>)</span>
+            <span class="stat-badge alert">Belum Dibalas (<span id="total-belum">0</span>)</span>
+            <span class="stat-badge clear">Sudah Dibalas (<span id="total-sudah">0</span>)</span>
+          </div>
+
+          <!-- Info filter pencarian aktif -->
+          <div id="search-info-pesan" class="search-info hidden"></div>
+
+          <!-- Instant Response DIHAPUS — daftar pesan tampil full width -->
+          <div id="daftar-pesan" style="display:flex;flex-direction:column;gap:12px"></div>
+        </div>
+      </section>
+
+      <!-- LAPORAN KEHILANGAN -->
+      <section id="admin-laporan" class="admin-section hidden">
+        <div class="panel-card">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="page-title" style="margin:0">Laporan Kehilangan Barang</h2>
+            <button onclick="hapusSemuaLaporan()" class="btn-danger-outline">🗑️ Hapus Semua Laporan</button>
+          </div>
+
+          <div class="flex gap-3 mb-4 text-xs">
+            <span class="stat-badge progress">Semua (<span id="total-laporan">0</span>)</span>
+            <span class="stat-badge alert">Belum Dibalas (<span id="laporan-belum">0</span>)</span>
+            <span class="stat-badge clear">Sudah Dibalas (<span id="laporan-sudah">0</span>)</span>
+          </div>
+
+          <div class="filter-row" style="margin-bottom:14px;">
+            <button id="btn-laporan-aktif" class="filter-btn active" onclick="setFilterArsip(false)">📋 Laporan Aktif</button>
+            <button id="btn-laporan-arsip" class="filter-btn" onclick="setFilterArsip(true)">📦 Laporan Diarsipkan (<span id="jumlah-arsip">0</span>)</button>
+          </div>
+
+          <!-- Info filter pencarian aktif -->
+          <div id="search-info-laporan" class="search-info hidden"></div>
+
+          <div id="daftar-laporan" style="display:flex;flex-direction:column;gap:12px"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>
