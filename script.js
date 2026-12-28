@@ -245,6 +245,31 @@ async function handleAdminLogin(e) {
   }
 }
 
+async function logoutAdmin() {
+  const logoutButton = document.querySelector('.sidebar-logout');
+  if (logoutButton) logoutButton.disabled = true;
+
+  try {
+    const { error } = await adminSupabase.auth.signOut();
+    if (error) {
+      await showError(error.message, 'Logout gagal');
+      return;
+    }
+
+    document.getElementById('admin-login-form')?.reset();
+    showAdminAuthMessage('');
+    clearAdminSearch(true);
+    switchAdminView('dashboard');
+    document.getElementById('adminSidebar')?.classList.remove('collapsed');
+    localStorage.removeItem('siparkir_sidebar_collapsed');
+    setAdminAuthSession(null);
+  } catch (error) {
+    await showError(error.message || 'Logout gagal. Silakan coba lagi.', 'Logout gagal');
+  } finally {
+    if (logoutButton) logoutButton.disabled = false;
+  }
+}
+
 function initAdminAuth() {
   const loginForm = document.getElementById('admin-login-form');
   if (!loginForm) return;

@@ -1232,8 +1232,10 @@ button:focus-visible,
   .admin-layout > .sidebar .sidebar-toggle { display: none; }
   .admin-layout > .sidebar .sidebar-link { min-width: 0; min-height: 44px; white-space: normal; }
   .admin-layout > .sidebar .nav-label { overflow-wrap: anywhere; }
+  .admin-layout > .sidebar .sidebar-logout { grid-column: 1 / -1; justify-content: center; min-height: 44px; margin-top: 0; }
   .admin-layout > .sidebar.collapsed { width: 100%; padding: 8px 12px; }
   .admin-layout > .sidebar.collapsed .nav-label { opacity: 1; width: auto; }
+  .admin-layout > .sidebar.collapsed .logout-label { display: inline; }
   .admin-main { padding: 16px; overflow-y: visible; }
   .stats-grid-admin { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .stats-visitor { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -1312,6 +1314,27 @@ button:focus-visible,
   transform: scale(0.94);
 }
 
+.sidebar-logout {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  margin-top: auto;
+  padding: 10px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.sidebar-logout:hover { background: #fee2e2; }
+.sidebar-logout .nav-icon { width: 20px; text-align: center; flex-shrink: 0; }
+
 .sidebar-link {
   display: flex;
   align-items: center;
@@ -1363,6 +1386,9 @@ button:focus-visible,
   justify-content: center;
   padding: 10px 0;
 }
+
+.sidebar.collapsed .sidebar-logout { justify-content: center; padding: 10px 0; }
+.sidebar.collapsed .logout-label { display: none; }
 
 /* Saat collapsed, link tidak bergeser kanan saat hover */
 .sidebar.collapsed .sidebar-link:hover {
