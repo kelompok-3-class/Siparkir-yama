@@ -18,8 +18,12 @@ const SUPABASE_KEY = 'sb_publishable_89zVzeZUT9iJ69x3PA0mfw_O02V3YiU';
 
 function ensureSupabase() {
   if (adminSupabase) return adminSupabase;
-  if (!window.supabase?.createClient) return null;
-  adminSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const lib = window.supabase || window.Supabase;
+  if (!lib || typeof lib.createClient !== 'function') {
+    console.error('Library Supabase belum termuat. Pastikan tag CDN <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"> ada di HTML SEBELUM script.js.');
+    return null;
+  }
+  adminSupabase = lib.createClient(SUPABASE_URL, SUPABASE_KEY);
   return adminSupabase;
 }
 
