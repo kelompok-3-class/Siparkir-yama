@@ -121,7 +121,7 @@
               <div class="zone-item">
                 <div class="flex items-center gap-2" style="margin-bottom:8px">
                   <span class="zone-code">P1</span>
-                  <div><div class="zone-name">Basement</div><div class="zone-cap">Kapasitas 110</div></div>
+                  <div><div class="zone-name">Basement</div><div class="zone-cap">Kapasitas <span id="cap-p1">110</span></div></div>
                 </div>
                 <div class="zone-status-text p1-text">35 terisi <span>(32%)</span></div>
                 <div class="progress-bar-bg"><div class="p1-bar progress-bar-fill" style="width:32%"></div></div>
@@ -136,7 +136,7 @@
               <div class="zone-item">
                 <div class="flex items-center gap-2" style="margin-bottom:8px">
                   <span class="zone-code">P2</span>
-                  <div><div class="zone-name">Area Luar</div><div class="zone-cap">Kapasitas 30</div></div>
+                  <div><div class="zone-name">Area Luar</div><div class="zone-cap">Kapasitas <span id="cap-p2">30</span></div></div>
                 </div>
                 <div class="zone-status-text p2-text">10 terisi <span>(33%)</span></div>
                 <div class="progress-bar-bg"><div class="p2-bar progress-bar-fill" style="width:33%"></div></div>
@@ -151,7 +151,7 @@
               <div class="zone-item">
                 <div class="flex items-center gap-2" style="margin-bottom:8px">
                   <span class="zone-code">P3</span>
-                  <div><div class="zone-name">Khusus Staff</div><div class="zone-cap">Kapasitas 30</div></div>
+                  <div><div class="zone-name">Khusus Staff</div><div class="zone-cap">Kapasitas <span id="cap-p3">30</span></div></div>
                 </div>
                 <div class="zone-status-text p3-text">12 terisi <span>(40%)</span></div>
                 <div class="progress-bar-bg"><div class="p3-bar progress-bar-fill" style="width:40%"></div></div>
@@ -166,7 +166,7 @@
               <div class="zone-item">
                 <div class="flex items-center gap-2" style="margin-bottom:8px">
                   <span class="zone-code">P4</span>
-                  <div><div class="zone-name">Khusus Mobil</div><div class="zone-cap">Kapasitas 15</div></div>
+                  <div><div class="zone-name">Khusus Mobil</div><div class="zone-cap">Kapasitas <span id="cap-p4">15</span></div></div>
                 </div>
                 <div class="zone-status-text p4-text">5 terisi <span>(33%)</span></div>
                 <div class="progress-bar-bg"><div class="p4-bar progress-bar-fill" style="width:33%"></div></div>
@@ -213,7 +213,7 @@
             <div class="zone-item parking-zone-row">
               <div class="parking-zone-label">
                 <span class="zone-code">P1</span>
-                <div><div class="zone-name">Basement</div><div class="zone-cap"><span id="p1-terisi-label">35</span> / 110 slot terisi</div></div>
+                <div><div class="zone-name">Basement</div><div class="zone-cap"><span id="p1-terisi-label">35</span> / <span id="p1-max-label">110</span> slot terisi</div></div>
               </div>
               <div class="parking-zone-control">
                 <button onclick="updateSlot('p1',-5)" class="btn-small">-</button>
@@ -227,7 +227,7 @@
             <div class="zone-item parking-zone-row">
               <div class="parking-zone-label">
                 <span class="zone-code">P2</span>
-                <div><div class="zone-name">Area Luar</div><div class="zone-cap"><span id="p2-terisi-label">10</span> / 30 slot terisi</div></div>
+                <div><div class="zone-name">Area Luar</div><div class="zone-cap"><span id="p2-terisi-label">10</span> / <span id="p2-max-label">30</span> slot terisi</div></div>
               </div>
               <div class="parking-zone-control">
                 <button onclick="updateSlot('p2',-2)" class="btn-small">-</button>
@@ -241,7 +241,7 @@
             <div class="zone-item parking-zone-row">
               <div class="parking-zone-label">
                 <span class="zone-code">P3</span>
-                <div><div class="zone-name">Khusus Staff</div><div class="zone-cap"><span id="p3-terisi-label">12</span> / 30 slot terisi</div></div>
+                <div><div class="zone-name">Khusus Staff</div><div class="zone-cap"><span id="p3-terisi-label">12</span> / <span id="p3-max-label">30</span> slot terisi</div></div>
               </div>
               <div class="parking-zone-control">
                 <button onclick="updateSlot('p3',-2)" class="btn-small">-</button>
@@ -255,7 +255,7 @@
             <div class="zone-item parking-zone-row">
               <div class="parking-zone-label">
                 <span class="zone-code">P4</span>
-                <div><div class="zone-name">Khusus Mobil</div><div class="zone-cap"><span id="p4-terisi-label">5</span> / 15 slot terisi</div></div>
+                <div><div class="zone-name">Khusus Mobil</div><div class="zone-cap"><span id="p4-terisi-label">5</span> / <span id="p4-max-label">15</span> slot terisi</div></div>
               </div>
               <div class="parking-zone-control">
                 <button onclick="updateSlot('p4',-1)" class="btn-small">-</button>
@@ -272,17 +272,7 @@
               <button onclick="simpanKapasitas()" class="btn-primary">💾 Simpan & Update Real-Time</button>
               <button onclick="resetSemuaKapasitas()" class="btn-danger">🔄 Reset Semua Kapasitas</button>
             </div>
-            <button onclick="switchAdminView('dashboard')" class="btn-quick-edit">← Kembali ke Dashboard</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- PESAN MASUK -->
-      <section id="admin-pesan" class="admin-section hidden">
-        <div class="panel-card">
-          <div class="flex justify-between items-center mb-4">
-            <h2 class="page-title" style="margin:0">Pesan Masuk (Hubungi Admin)</h2>
-            <button onclick="hapusSemuaPesan()" class="btn-danger-outline">🗑️ Hapus Semua Pesan</button>
+            <button onclick="switchAdminView('dashboard')" class="btn-quick-edit">← Hapus Semua Pesan</button>
           </div>
 
           <div class="flex gap-3 mb-4 text-xs">

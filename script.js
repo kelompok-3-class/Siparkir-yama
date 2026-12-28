@@ -20,7 +20,7 @@ function ensureSupabase() {
   if (adminSupabase) return adminSupabase;
   const lib = window.supabase || window.Supabase;
   if (!lib || typeof lib.createClient !== 'function') {
-    console.error('Library Supabase belum termuat. Pastikan tag CDN <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"> ada di HTML SEBELUM script.js.');
+    console.error('Library Supabase belum termuat. Pastikan tag CDN <script src="https://unpkg.com/@supabase/supabase-js@2"> ada di HTML SEBELUM script.js.');
     return null;
   }
   adminSupabase = lib.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -228,8 +228,14 @@ async function logoutAdmin() {
   const logoutButton = document.querySelector('.sidebar-logout');
   if (logoutButton) logoutButton.disabled = true;
   try {
-    const { error } = await adminSupabase.auth.signOut();
+    const { error } = await adminSupabase.auth.signOut({ scope: 'local' });
     if (error) { await showError(error.message, 'Logout gagal'); return; }
+
+    // Bersihkan sisa sesi localStorage
+    Object.keys(localStorage).forEach(key => {
+      if (key.startsWith('sb-')) localStorage.removeItem(key);
+    });
+
     document.getElementById('admin-login-form')?.reset();
     showAdminAuthMessage('');
     clearAdminSearch(true);
@@ -290,6 +296,7 @@ async function loadParkirDariSupabase() {
 async function simpanParkirKeSupabase() {
   const sb = ensureSupabase();
   if (!sb) return;
+  const { data: { session } } = await sb.auth.getSession();
   const updates = Object.keys(parkirData).map(key => {
     const id = key.toUpperCase();
     return sb.from('parking_zones')
@@ -298,7 +305,12 @@ async function simpanParkirKeSupabase() {
   });
   const results = await Promise.all(updates);
   const err = results.find(r => r.error);
-  if (err) console.error('Gagal update parking_zones:', err.error);
+  if (err) {
+    console.error('Gagal update parking_zones:', err.error);
+    if (!session) {
+      showError('Sesi login sudah berakhir, silakan login ulang.');
+    }
+  }
 }
 
 // =========================================
@@ -359,7 +371,6 @@ async function insertLaporanKeSupabase(lap) {
     diarsipkan: lap.diarsipkan,
     reply: lap.balasan
   };
-  // PENTING: tanpa .select() supaya tidak butuh SELECT policy saat insert
   const { error } = await sb.from('lost_reports').insert([payload]);
   if (error) {
     console.error('DETAIL ERROR insert lost_reports:', error);
@@ -427,7 +438,6 @@ async function insertPesanKeSupabase(p) {
     status: p.status,
     reply: p.balasan || ''
   };
-  // PENTING: tanpa .select() supaya tidak butuh SELECT policy saat insert
   const { error } = await sb.from('messages').insert([payload]);
   if (error) {
     console.error('DETAIL ERROR insert messages:', error);
@@ -571,6 +581,12 @@ function syncParkirUI() {
     if (rng) { rng.max = d.max; rng.value = d.current; }
     const sb = document.getElementById('status-' + id);
     if (sb) { sb.className = status.adminBadgeClass; sb.textContent = status.label; }
+
+    // BARU: update label kapasitas maksimal
+    const capEl = document.getElementById('cap-' + id);
+    if (capEl) capEl.textContent = d.max;
+    const maxLabel = document.getElementById(id + '-max-label');
+    if (maxLabel) maxLabel.textContent = d.max;
   });
 }
 
@@ -1318,7 +1334,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   initDragDropFoto();
   initAdminAuth();
 
-  // Muat data dari Supabase (bukan localStorage)
   await Promise.all([
     loadParkirDariSupabase(),
     loadPesanDariSupabase(),
@@ -1326,7 +1341,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadLogDariSupabase()
   ]);
 
-  // Aktifkan Realtime setelah data awal dimuat
   initRealtime();
 
   syncParkirUI();
