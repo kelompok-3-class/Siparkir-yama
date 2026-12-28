@@ -272,8 +272,15 @@
               <button onclick="simpanKapasitas()" class="btn-primary">💾 Simpan & Update Real-Time</button>
               <button onclick="resetSemuaKapasitas()" class="btn-danger">🔄 Reset Semua Kapasitas</button>
             </div>
-            <button onclick="switchAdminView('dashboard')" class="btn-quick-edit">← Hapus Semua Pesan</button>
+            <button onclick="switchAdminView('dashboard')" class="btn-quick-edit">← Kembali ke Dashboard</button>
           </div>
+        </div>
+      </section>
+
+      <!-- PESAN MASUK -->
+      <section id="admin-pesan" class="admin-section hidden">
+        <div class="panel-card">
+          <h2 class="page-title" style="margin-bottom:12px">Pesan Masuk</h2>
 
           <div class="flex gap-3 mb-4 text-xs">
             <span class="stat-badge progress">Semua (<span id="total-pesan">0</span>)</span>
@@ -284,7 +291,6 @@
           <!-- Info filter pencarian aktif -->
           <div id="search-info-pesan" class="search-info hidden"></div>
 
-          <!-- Instant Response DIHAPUS — daftar pesan tampil full width -->
           <div id="daftar-pesan" style="display:flex;flex-direction:column;gap:12px"></div>
         </div>
       </section>
