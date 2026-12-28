@@ -255,8 +255,8 @@ function initAdminAuth() {
   }
 
   adminSupabase = window.supabase.createClient(
-    'https://gmihkwimuihqzigcanni.supabase.co',
-    'sb_publishable_OX0t6SKViHqDlHv9dGyOsg_b7L9Vj8N'
+    'https://duyatkqwaunvofbvubuh.supabase.co',
+    'sb_publishable_89zVzeZUT9iJ69x3PA0mfw_O02V3YiUI'
   );
   loginForm.addEventListener('submit', handleAdminLogin);
 
