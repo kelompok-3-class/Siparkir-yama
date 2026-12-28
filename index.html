@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Pengunjung | Siparkir-YAMA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HALAMAN 1: BERANDA ================= -->
+<div id="v-home" class="v-section">
+  <nav class="visitor-topbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="logo.png" alt="Logo Universitas Yatsi Madani">
+      </div>
+      <div>
+        <div class="brand-title">Siparkir-YAMA</div>
+        <div class="brand-sub">Universitas Yatsi Madani</div>
+      </div>
+    </div>
+    <div class="visitor-nav">
+      <a href="javascript:void(0)" onclick="switchVisitorView('status')">Status Parkir</a>
+      <a href="javascript:void(0)" onclick="switchVisitorView('lapor')">Lapor Kehilangan</a>
+      <a href="javascript:void(0)" onclick="switchVisitorView('hubungi')">Hubungi Admin</a>
+      <!-- Tombol "Mode Pengunjung" DIHAPUS sesuai permintaan -->
+    </div>
+  </nav>
+
+  <div class="visitor-content">
+    <div class="hero-visitor" style="align-items:center;">
+      <div style="flex:1; min-width:0;">
+        <h1>Selamat Datang di<br>Siparkir-YAMA</h1>
+
+        <div class="marquee-box">
+          <div class="marquee-track">
+            <span class="marquee-text">📢 Cek Ketersediaan Parkir Kampus Secara Real-Time — Universitas Yatsi Madani</span>
+            <span class="marquee-text">📢 Cek Ketersediaan Parkir Kampus Secara Real-Time — Universitas Yatsi Madani</span>
+          </div>
+        </div>
+
+        <div class="visitor-cta-box" style="margin-top:16px;">
+          <div>
+            <div class="font-bold">Masuk Sebagai Pengunjung</div>
+            <div style="font-size:10px;color:#64748b">Mahasiswa, Dosen, Staff & Tamu. Akses cepat tanpa login.</div>
+          </div>
+          <button onclick="switchVisitorView('status')" class="btn-primary btn-masuk-besar">Masuk Sebagai Pengunjung</button>
+        </div>
+      </div>
+
+      <div style="width: 290px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+        <img src="ilustrasi-parkir.jpg" alt="Ilustrasi Parkir Kampus"
+             style="width: 100%; height: auto; max-height: 230px; object-fit: contain; display: block;">
+      </div>
+    </div>
+
+    <div class="stats-visitor">
+      <div class="stat-visitor-card">
+        <div class="num" id="visitor-total-percent">0%</div>
+        <div class="label">Total Slot Terisi</div>
+      </div>
+      <div class="stat-visitor-card">
+        <div class="num blue" id="visitor-total-available">0</div>
+        <div class="label">Slot Tersedia</div>
+      </div>
+      <div class="stat-visitor-card">
+        <div class="num">4</div>
+        <div class="label">Zona Parkir Terpantau</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HALAMAN 2: STATUS PARKIR ================= -->
+<div id="v-status" class="v-section hidden">
+  <nav class="visitor-topbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="logo.png" alt="Logo Universitas Yatsi Madani">
+      </div>
+      <div>
+        <div class="brand-title">Siparkir-YAMA</div>
+        <div class="brand-sub">Universitas Yatsi Madani</div>
+      </div>
+    </div>
+    <div class="visitor-nav">
+      <a href="javascript:void(0)" onclick="switchVisitorView('home')">Beranda</a>
+      <a href="javascript:void(0)" class="active">Status Parkir</a>
+      <a href="javascript:void(0)" onclick="switchVisitorView('lapor')">Lapor Kehilangan</a>
+      <a href="javascript:void(0)" onclick="switchVisitorView('hubungi')">Hubungi Admin</a>
+    </div>
+  </nav>
+
+  <div class="visitor-content">
+    <div class="marquee-box">
+      <div class="marquee-track">
+        <span class="marquee-text">📢 Cek Ketersediaan Parkir Kampus Secara Real-Time — Universitas Yatsi Madani</span>
+        <span class="marquee-text">📢 Cek Ketersediaan Parkir Kampus Secara Real-Time — Universitas Yatsi Madani</span>
+      </div>
+    </div>
+
+    <div class="capacity-legend" style="margin-bottom:14px;">
+      <span class="legend-item"><span class="dot-red"></span> Penuh</span>
+      <span class="legend-item"><span class="dot-yellow"></span> Hampir penuh</span>
+      <span class="legend-item"><span class="dot-green"></span> Tersedia</span>
+    </div>
+
+    <div class="zone-list">
+
+      <!-- ============ P1: Basement (Motor) ============ -->
+      <div class="zone-card-visitor" style="display:flex; align-items:center; gap:16px;">
+        <div style="flex:1; min-width:0;">
+          <div class="flex justify-between items-center" style="margin-bottom:6px;">
+            <span class="font-bold text-xs">P1 - Basement (Motor)</span>
+            <span id="visitor-badge-p1" class="badge-available">🟢 Tersedia</span>
+          </div>
+          <div class="progress-row">
+            <span id="visitor-text-p1" class="text-green bold" style="width:80px;">0% Terisi</span>
+            <div class="progress-bar-bg" style="flex:1; margin:0 12px;">
+              <div id="visitor-bar-p1" class="progress-bar-fill" style="width:0%; background:#10b981;"></div>
+            </div>
+            <span id="visitor-avail-p1" class="bold">0 Slot Tersedia</span>
+          </div>
+        </div>
+
+        <div style="width:130px; height:88px; flex-shrink:0; border-radius:12px; background:#f0f7ff; border:1px solid #dbeafe; overflow:hidden;">
+          <img src="ikon-p1-p2.jpg" alt="Ilustrasi Motor" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+      </div>
+
+      <!-- ============ P2: Area Luar (Motor) ============ -->
+      <div class="zone-card-visitor" style="display:flex; align-items:center; gap:16px;">
+        <div style="flex:1; min-width:0;">
+          <div class="flex justify-between items-center" style="margin-bottom:6px;">
+            <span class="font-bold text-xs">P2 - Area Luar (Motor)</span>
+            <span id="visitor-badge-p2" class="badge-available">🟢 Tersedia</span>
+          </div>
+          <div class="progress-row">
+            <span id="visitor-text-p2" class="text-green bold" style="width:80px;">0% Terisi</span>
+            <div class="progress-bar-bg" style="flex:1; margin:0 12px;">
+              <div id="visitor-bar-p2" class="progress-bar-fill" style="width:0%; background:#10b981;"></div>
+            </div>
+            <span id="visitor-avail-p2" class="bold">0 Slot Tersedia</span>
+          </div>
+        </div>
+
+        <div style="width:130px; height:88px; flex-shrink:0; border-radius:12px; background:#f0f7ff; border:1px solid #dbeafe; overflow:hidden;">
+          <img src="ikon-p1-p2.jpg" alt="Ilustrasi Motor" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+      </div>
+
+      <!-- ============ P3: Khusus Staff ============ -->
+      <div class="zone-card-visitor" style="display:flex; align-items:center; gap:16px;">
+        <div style="flex:1; min-width:0;">
+          <div class="flex justify-between items-center" style="margin-bottom:6px;">
+            <span class="font-bold text-xs">P3 - Khusus Staff (Dosen & Karyawan)</span>
+            <span id="visitor-badge-p3" class="badge-available">🟢 Tersedia</span>
+          </div>
+          <div class="progress-row">
+            <span id="visitor-text-p3" class="text-green bold" style="width:80px;">0% Terisi</span>
+            <div class="progress-bar-bg" style="flex:1; margin:0 12px;">
+              <div id="visitor-bar-p3" class="progress-bar-fill" style="width:0%; background:#10b981;"></div>
+            </div>
+            <span id="visitor-avail-p3" class="bold">0 Slot Tersedia</span>
+          </div>
+        </div>
+
+        <div style="width:130px; height:88px; flex-shrink:0; border-radius:12px; background:#f0f7ff; border:1px solid #dbeafe; overflow:hidden;">
+          <img src="ikon-p3.jpg" alt="Ilustrasi Staff" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+      </div>
+
+      <!-- ============ P4: Khusus Mobil ============ -->
+      <div class="zone-card-visitor" style="display:flex; align-items:center; gap:16px;">
+        <div style="flex:1; min-width:0;">
+          <div class="flex justify-between items-center" style="margin-bottom:6px;">
+            <span class="font-bold text-xs">P4 - Khusus Mobil</span>
+            <span id="visitor-badge-p4" class="badge-available">🟢 Tersedia</span>
+          </div>
+          <div class="progress-row">
+            <span id="visitor-text-p4" class="text-green bold" style="width:80px;">0% Terisi</span>
+            <div class="progress-bar-bg" style="flex:1; margin:0 12px;">
+              <div id="visitor-bar-p4" class="progress-bar-fill" style="width:0%; background:#10b981;"></div>
+            </div>
+            <span id="visitor-avail-p4" class="bold">0 Slot Tersedia</span>
+          </div>
+        </div>
+
+        <div style="width:130px; height:88px; flex-shrink:0; border-radius:12px; background:#f0f7ff; border:1px solid #dbeafe; overflow:hidden;">
+          <img src="ikon-p4.jpg" alt="Ilustrasi Mobil" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cta-grid">
+      <div class="cta-box blue-light">
+        <div>
+          <div class="bold-title">⚠️ Lapor Kehilangan</div>
+          <div class="small-text">Laporkan barang hilang di area parkir kampus.</div>
+        </div>
+        <button onclick="switchVisitorView('lapor')" class="btn-primary">Lapor</button>
+      </div>
+      <div class="cta-box">
+        <div>
+          <div class="bold-title">💬 Butuh Bantuan? Hubungi Admin</div>
+          <div class="small-text">Kirim pertanyaan atau pesan kepada admin.</div>
+        </div>
+        <button onclick="switchVisitorView('hubungi')" class="btn-primary" style="background:#0f2a5f">Hubungi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HALAMAN 3: LAPOR KEHILANGAN ================= -->
+<div id="v-lapor" class="v-section hidden">
+  <nav class="visitor-topbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="logo.png" alt="Logo Universitas Yatsi Madani">
+      </div>
+      <div>
+        <div class="brand-title">Siparkir-YAMA</div>
+        <div class="brand-sub">Universitas Yatsi Madani</div>
+      </div>
+    </div>
+    <div class="visitor-nav">
+      <a href="javascript:void(0)" onclick="switchVisitorView('home')">Beranda</a>
+      <a href="javascript:void(0)" onclick="switchVisitorView('status')">Status Parkir</a>
+      <a href="javascript:void(0)" class="active">Lapor Kehilangan</a>
+      <a href="javascript:void(0)" onclick="switchVisitorView('hubungi')">Hubungi Admin</a>
+    </div>
+  </nav>
+
+  <div class="visitor-content lapor-grid">
+    <div class="panel-card">
+      <div class="tab-header">
+        <button class="tab-btn active" onclick="switchLaporTab('buat')">Buat Laporan</button>
+        <button class="tab-btn" onclick="switchLaporTab('publik')">Status & Balasan</button>
+        <button class="tab-btn" onclick="switchLaporTab('cek')">Cek Kode</button>
+      </div>
+
+      <div id="tab-lapor-buat">
+        <div style="background:#fff7ed; border:1px solid #fdba74; color:#c2410c; font-size:12px; font-weight:600; padding:10px 12px; border-radius:8px; margin-bottom:14px; line-height:1.5;">
+          ⚠️ Laporan akan diproses cari maksimal 1 bulan. Jika barang belum ditemukan sampai waktu yang ditentukan, maka laporan akan diarsipkan.
+        </div>
+
+        <form id="formLapor" onsubmit="submitLaporan(event)" class="form-lapor-grid">
+          <div class="form-group"><label>Nama Pelapor</label><input type="text" id="namaPelapor" required></div>
+          <div class="form-group"><label>NIM / ID</label><input type="text" id="nimPelapor" required></div>
+          <div class="form-group"><label>Nama Barang Hilang</label><input type="text" id="namaBarang" required></div>
+          <div class="form-group"><label>Ciri-ciri Khusus</label><input type="text" id="ciriBarang"></div>
+          <div class="form-group">
+            <label>Lokasi Terakhir</label>
+            <input type="text" id="lokasiTerakhir" placeholder="Contoh: Basement dekat lift, Area luar dekat gerbang" required>
+          </div>
+          <div class="form-group"><label>Nomor WhatsApp</label><input type="tel" id="waPelapor" required></div>
+
+          <div class="form-group full">
+            <label>Upload Foto</label>
+            <input type="file" id="fotoBarang" accept="image/*" style="display:none" onchange="handleFileFoto(this)">
+            <div class="upload-area" id="uploadArea" onclick="document.getElementById('fotoBarang').click()">
+              <span id="uploadAreaText">🖼️ Drag and-Drop foto barang di sini (atau klik untuk memilih)</span>
+              <img id="fotoPreview" alt="Preview" style="display:none; max-height:160px; margin:10px auto 0; border-radius:8px; border:1px solid #cbd5e1;">
+            </div>
+          </div>
+
+          <div class="form-group full" style="align-items:flex-end">
+            <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+              <button type="button" onclick="batalkanLaporan()" class="btn-danger-outline" style="padding:9px 16px; font-size:12px;">
+                ✖ Batalkan Laporan
+              </button>
+              <button type="submit" class="btn-primary">Kirim Laporan Kehilangan</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div id="tab-lapor-publik" class="hidden">
+        <div id="daftar-laporan-pengunjung" style="display:flex;flex-direction:column;gap:12px"></div>
+      </div>
+
+      <div id="tab-lapor-cek" class="hidden">
+        <div class="token-row">
+          <input type="text" id="inputToken" placeholder="Contoh: PKR-8A3F2C" class="input-field">
+          <button onclick="cekToken()" class="btn-primary" style="background:#0f2a5f">Cek Kode</button>
+        </div>
+        <div id="hasilCekToken" class="token-result hidden"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="panel-card">
+        <h3>Ringkasan Laporan Kehilangan</h3>
+        <div style="font-size:12px;display:flex;flex-direction:column;gap:6px">
+          <div>Total Laporan: <strong id="visitor-total-laporan">0</strong></div>
+          <div>Sudah Dibalas Admin: <strong id="visitor-total-dibalas" style="color:#059669">0</strong></div>
+        </div>
+      </div>
+
+      <div class="panel-card" style="background:#ecfdf5;border-color:#a7f3d0">
+        <strong style="font-size:12px;color:#065f46">✓ Info Laporan Kehilangan</strong>
+        <p style="font-size:11px;color:#047857;margin-top:4px">Balasan admin akan muncul di tab "Status & Balasan".</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HALAMAN 4: HUBUNGI ADMIN ================= -->
+<div id="v-hubungi" class="v-section hidden">
+  <nav class="visitor-topbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="logo.png" alt="Logo Universitas Yatsi Madani">
+      </div>
+      <div>
+        <div class="brand-title">Siparkir-YAMA</div>
+        <div class="brand-sub">Universitas Yatsi Madani</div>
+      </div>
+    </div>
+    <div class="visitor-nav">
+      <a href="javascript:void(0)" onclick="switchVisitorView('home')">Beranda</a>
+      <a href="javascript:void(0)" onclick="switchVisitorView('status')">Status Parkir</a>
+      <a href="javascript:void(0)" onclick="switchVisitorView('lapor')">Lapor Kehilangan</a>
+      <a href="javascript:void(0)" class="active">Hubungi Admin</a>
+    </div>
+  </nav>
+
+  <div class="visitor-content lapor-grid">
+    <div class="panel-card">
+      <div class="tab-header">
+        <button class="tab-btn active" onclick="switchHubungiTab('kirim')">Kirim Pesan</button>
+        <button class="tab-btn" onclick="switchHubungiTab('riwayat')">Riwayat & Balasan Admin</button>
+      </div>
+
+      <div id="tab-hubungi-kirim">
+        <form id="formPesan" onsubmit="submitPesan(event)" class="form-lapor-grid">
+          <div class="form-group"><label>Nama Pengirim</label><input type="text" id="namaPengirim" required></div>
+          <div class="form-group"><label>NIM / ID / Kontak</label><input type="text" id="kontakPengirim" required></div>
+          <div class="form-group full"><label>Subjek Pesan</label><input type="text" id="subjekPesan" placeholder="Contoh: Palang error, pembuatan kartu parkir, dll" required></div>
+          <div class="form-group full"><label>Isi Pesan / Pertanyaan</label><textarea id="isiPesan" rows="4" style="border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font-size:12px;outline:none;width:100%" required></textarea></div>
+          <div class="form-group full" style="align-items:flex-end"><button type="submit" class="btn-primary">Kirim Pesan ke Admin</button></div>
+        </form>
+      </div>
+
+      <div id="tab-hubungi-riwayat" class="hidden">
+        <div id="daftar-pesan-pengunjung" style="display:flex;flex-direction:column;gap:12px"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="panel-card">
+        <h3>Ringkasan Pesan Anda</h3>
+        <div style="font-size:12px;display:flex;flex-direction:column;gap:6px">
+          <div>Total Pesan: <strong id="visitor-total-pesan">0</strong></div>
+          <div>Sudah Dibalas Admin: <strong id="visitor-pesan-dibalas" style="color:#059669">0</strong></div>
+        </div>
+      </div>
+
+      <div class="panel-card" style="background:#eff6ff;border-color:#bfdbfe">
+        <strong style="font-size:12px;color:#0f2a5f">💬 Hubungi Admin</strong>
+        <p style="font-size:11px;color:#1e40af;margin-top:4px">Balasan admin akan muncul di tab "Riwayat & Balasan Admin".</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
