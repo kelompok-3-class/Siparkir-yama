@@ -215,6 +215,10 @@ async function handleAdminLogin(e) {
   showAdminAuthMessage('');
   if (submitButton) submitButton.disabled = true;
   try {
+    // Bersihkan sisa sesi lama
+    Object.keys(localStorage).forEach(key => {
+      if (key.startsWith('sb-')) localStorage.removeItem(key);
+    });
     const { error } = await adminSupabase.auth.signInWithPassword({ email, password });
     if (error) showAdminAuthMessage(error.message);
   } catch (error) {
@@ -231,7 +235,6 @@ async function logoutAdmin() {
     const { error } = await adminSupabase.auth.signOut({ scope: 'local' });
     if (error) { await showError(error.message, 'Logout gagal'); return; }
 
-    // Bersihkan sisa sesi localStorage
     Object.keys(localStorage).forEach(key => {
       if (key.startsWith('sb-')) localStorage.removeItem(key);
     });
@@ -542,14 +545,13 @@ function switchVisitorView(view) {
 }
 
 // =========================================
-// UPDATE KAPASITAS
+// UPDATE KAPASITAS (hanya lokal, simpan saat tombol Simpan ditekan)
 // =========================================
 function updateSlot(id, delta) {
   if (!parkirData[id]) return;
   parkirData[id].current = Math.max(0, Math.min(parkirData[id].max, parkirData[id].current + delta));
   const slider = document.getElementById('range-' + id);
   if (slider) slider.value = parkirData[id].current;
-  simpanParkirKeSupabase();
   syncParkirUI();
   updateDashboardTotal();
   updateVisitorUI();
@@ -558,7 +560,6 @@ function updateSlot(id, delta) {
 function handleSlider(id, val) {
   if (!parkirData[id]) return;
   parkirData[id].current = parseInt(val);
-  simpanParkirKeSupabase();
   syncParkirUI();
   updateDashboardTotal();
   updateVisitorUI();
@@ -582,7 +583,6 @@ function syncParkirUI() {
     const sb = document.getElementById('status-' + id);
     if (sb) { sb.className = status.adminBadgeClass; sb.textContent = status.label; }
 
-    // BARU: update label kapasitas maksimal
     const capEl = document.getElementById('cap-' + id);
     if (capEl) capEl.textContent = d.max;
     const maxLabel = document.getElementById(id + '-max-label');
